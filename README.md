@@ -173,10 +173,13 @@ Dans `/etc/fail2ban/jail.local`, active la jail SSH :
 ```
 [sshd]
 enabled  = true
+backend  = systemd
 maxretry = 4
 bantime  = 1h
 findtime = 10m
 ```
+
+> **Pourquoi `backend = systemd`.** Sur Debian 12, les logs SSH partent dans le journal systemd et `/var/log/auth.log` n'existe pas : sans cette ligne, la jail sshd ne démarre pas.
 
 ```bash
 systemctl enable --now fail2ban
@@ -286,6 +289,7 @@ docker compose logs -f juice-shop   # suivre le démarrage
 | Juice Shop | 3000 | http://localhost:3000 | XSS, injection, JWT, logique métier, API |
 | DVWA | 8081 | http://localhost:8081 | SQLi, command injection, file upload, CSRF |
 | WebGoat | 8080 | http://localhost:8080/WebGoat | leçons guidées, désérialisation, JWT |
+| WebWolf | 9090 | http://localhost:9090/WebWolf | compagnon de WebGoat : boîte mail, hébergement de fichiers, capture de requêtes |
 
 > DVWA : identifiants par défaut `admin / password`, puis clique « Create / Reset Database ». Règle la difficulté dans l'onglet *DVWA Security*.
 
